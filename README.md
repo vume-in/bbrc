@@ -88,6 +88,13 @@ When querying a valid routing number, the service returns JSON in the following 
 
 IFSC is populated with the requested routing code, and other non-available fields are set to placeholders (N/A, false).
 
+## Running the Server on a Custom Port
+
+By default, the server starts on port `8080`. You can specify a different port by setting the `PORT` environment variable:
+
+```bash
+PORT=9090 ./routing-server
+
 ## Customization
 
 - **Adjusting URLs in crawler.py:**
