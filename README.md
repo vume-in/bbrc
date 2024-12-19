@@ -94,6 +94,7 @@ By default, the server starts on port `8080`. You can specify a different port b
 
 ```bash
 PORT=9090 ./routing-server
+```
 
 ## Customization
 
