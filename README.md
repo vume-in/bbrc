@@ -39,14 +39,17 @@ This project scrapes bank routing codes from a series of web pages, processes th
    - `main.go` and `data.csv` (to be generated) inside the `routing/` directory.
 
 2. **Run the build script**:
-   The `build.sh` script handles the entire workflow:
+   The `build.sh` script handles the entire workflow.
 
    ```bash
    chmod +x build.sh
    ./build.sh
    ```
-
+   
    **What this does:**
+   
+   `build.sh` runs the  multi-stage `Dockerfile` which
+   
    - Creates and activates a Python virtual environment (venv).
    - Installs Python dependencies (requests, beautifulsoup4).
    - Runs crawler.py to generate bank_routing_codes.csv.
@@ -54,12 +57,12 @@ This project scrapes bank routing codes from a series of web pages, processes th
    - Copies data.csv into the routing directory.
    - Changes into the routing directory, initializes or updates the Go module, and builds the Go executable (routing-server).
 
-3. **Run the Go executable**:
+4. **Run the Go executable**:
 
-   After build.sh completes, the routing-server binary will be found in the routing/ directory.
+   After build.sh completes, the routing-server binary will be found in the `out` directory.
 
    ```bash
-   cd routing
+   cd out
    ./routing-server
    ```
 
