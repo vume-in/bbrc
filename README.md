@@ -26,7 +26,7 @@ This project scrapes bank routing codes from a series of web pages, processes th
 
 - **Python**:
   - [uv](https://docs.astral.sh/uv/)
-  - `requests`, `beautifulsoup4`
+  - `httpx`, `beautifulsoup4`
 
 - **Go**:
   - Go 1.16+ (for `embed`)
