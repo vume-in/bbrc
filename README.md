@@ -25,7 +25,7 @@ This project scrapes bank routing codes from a series of web pages, processes th
 ## Dependencies
 
 - **Python**:
-  - Python 3.x
+  - [uv](https://docs.astral.sh/uv/)
   - `requests`, `beautifulsoup4`
 
 - **Go**:
@@ -39,30 +39,35 @@ This project scrapes bank routing codes from a series of web pages, processes th
    - `main.go` and `data.csv` (to be generated) inside the `routing/` directory.
 
 2. **Run the build script**:
-   The `build.sh` script handles the entire workflow.
+   The `build.sh` script or `Makefile` handles the entire workflow.
 
    ```bash
    chmod +x build.sh
    ./build.sh
    ```
    
+   or
+   
+   ```bash
+   make
+   ```
+   
    **What this does:**
    
-   `build.sh` runs the  multi-stage `Dockerfile` which
+   `build.sh` or `Makefile` runs the  multi-stage `Dockerfile` which
    
-   - Creates and activates a Python virtual environment (venv).
-   - Installs Python dependencies (requests, beautifulsoup4).
-   - Runs crawler.py to generate bank_routing_codes.csv.
-   - Runs parser.py to process bank_routing_codes.csv into data.csv.
+   - Installs `uv` which runs the scripts and manages their dependencies (httpx,beautifulsoup4).
+   - Runs `crawler.py` to generate bank_routing_codes.csv.
+   - Runs `parser.py` to process bank_routing_codes.csv into data.csv.
    - Copies data.csv into the routing directory.
    - Changes into the routing directory, initializes or updates the Go module, and builds the Go executable (routing-server).
 
 4. **Run the Go executable**:
 
-   After build.sh completes, the routing-server binary will be found in the `out` directory.
+   After build.sh completes, the routing-server binary will be found in the `dist` directory.
 
    ```bash
-   cd out
+   cd dist
    ./routing-server
    ```
 
