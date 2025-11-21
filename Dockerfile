@@ -1,22 +1,23 @@
 # ===== Stage 1: Python builder =====
-FROM python:3.9-slim AS python-builder
+FROM python:3.13-slim AS python-builder
+
+# Install uv
+# Ref: https://docs.astral.sh/uv/guides/integration/docker/#installing-uv
+COPY --from=ghcr.io/astral-sh/uv:0.9.10 /uv /bin/uv
 
 WORKDIR /app
 
 # Copy Python scripts
 COPY crawler.py parser.py ./
 
-# Install Python dependencies
-RUN pip install --no-cache-dir requests beautifulsoup4
+# Install Python dependencies & run crawler to produce bank_routing_codes.csv
+RUN uv run crawler.py
 
-# Run crawler to produce bank_routing_codes.csv
-RUN python crawler.py
-
-# Run parser to produce data.csv from bank_routing_codes.csv
-RUN python parser.py
-
+# Install Python dependencies & run parser to produce data.csv from bank_routing_codes.csv
+RUN uv run parser.py
+# 
 # ===== Stage 2: Go builder =====
-FROM golang:1.21-alpine AS go-builder
+FROM golang:1.25-alpine AS go-builder
 
 WORKDIR /app
 
@@ -39,7 +40,7 @@ RUN go build -o routing-server .
 
 # ===== Stage 3: Export stage =====
 FROM scratch AS export
-WORKDIR /out
+WORKDIR /dist
 COPY --from=go-builder /app/routing/routing-server .
 
 # This final stage is never run as a container;
